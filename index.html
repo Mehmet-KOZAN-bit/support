@@ -92,6 +92,7 @@
             text-decoration: none;
             font-size: 14px;
             font-weight: 500;
+            cursor: pointer;
         }
         .links a:hover {
             text-decoration: underline;
@@ -101,6 +102,89 @@
             font-size: 12px;
             color: #94A3B8;
         }
+
+        /* Modal Styles (Açılır Pencere CSS) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 600px;
+            max-height: 85vh;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 30px;
+            color: #64748B;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .close-btn:hover {
+            color: #0F172A;
+        }
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: 20px;
+            padding-right: 30px;
+            text-align: left;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 15px;
+        }
+        .modal-body {
+            overflow-y: auto;
+            text-align: left;
+            padding-right: 10px;
+        }
+        .modal-body h4 {
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: #0F172A;
+            font-size: 16px;
+        }
+        .modal-body p {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .modal-body ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+        }
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+        /* Özel Scrollbar */
+        .modal-body::-webkit-scrollbar { width: 6px; }
+        .modal-body::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 4px; }
+        .modal-body::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
     </style>
 </head>
 <body>
@@ -126,15 +210,103 @@
         <p><strong>Adres:</strong> Gazimağusa, Kuzey Kıbrıs</p>
     </div>
 
+    <!-- Tıklanabilir Linkler (Modalları açar) -->
     <div class="links">
-        <a href="https://adabazar.com/tr/legal/terms" target="_blank">Kullanım Koşulları</a>
-        <a href="https://adabazar.com/tr/legal/privacy" target="_blank">Gizlilik Politikası</a>
+        <a onclick="openModal('terms-modal')">Kullanım Koşulları</a>
+        <a onclick="openModal('privacy-modal')">Gizlilik Politikası</a>
     </div>
 
     <div class="footer">
         © 2026 AdaBazar. Tüm hakları saklıdır.
     </div>
 </div>
+
+<!-- Kullanım Koşulları Modalı -->
+<div id="terms-modal" class="modal-overlay" onclick="closeModalOutside(event, 'terms-modal')">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('terms-modal')">×</button>
+        <h2 class="modal-title">Kullanım Koşulları (EULA)</h2>
+        <div class="modal-body">
+            <p><strong>Son Güncelleme:</strong> Temmuz 2026</p>
+            
+            <h4>1. Kabul</h4>
+            <p>AdaBazar uygulamasını indirerek, yükleyerek veya kullanarak, bu Son Kullanıcı Lisans Sözleşmesi ("EULA") şartlarını kabul etmiş olursunuz. Şartları kabul etmiyorsanız, uygulamayı kullanmayın ve cihazınızdan silin.</p>
+            
+            <h4>2. Kullanıcı Tarafından Oluşturulan İçerik (UGC) Kuralları</h4>
+            <p>Platformumuzda kullanıcıların ürettiği içerikler sıkı kurallara tabidir. Aşağıdaki içeriklerin paylaşılması <strong>kesinlikle yasaktır</strong>:</p>
+            <ul>
+                <li>Küfür, hakaret, tehdit, nefret söylemi, ayrımcılık veya zorbalık içeren mesajlar/ilanlar.</li>
+                <li>Müstehcen, pornografik veya cinsellik içeren içerikler.</li>
+                <li>Yasadışı maddelerin, silahların veya yasaklı ürünlerin satışı.</li>
+                <li>Dolandırıcılık amacı taşıyan yanıltıcı ilanlar.</li>
+            </ul>
+            
+            <h4>3. İçerik Denetimi ve Şikayet Mekanizması</h4>
+            <p>Kullanıcılar, uygunsuz içerikleri veya diğer kullanıcıları anında şikayet edebilir ve engelleyebilir. Yönetim ekibimiz şikayetleri 24 saat içerisinde inceler. Kuralları ihlal eden içerikler platformdan kaldırılır ve ihlali gerçekleştiren hesaplar kalıcı olarak yasaklanır.</p>
+
+            <h4>4. Yasal Sorumluluk</h4>
+            <p>Uygulama üzerinden gerçekleştirilen tüm alım-satım işlemleri alıcı ve satıcı arasındaki özel bir anlaşmadır. AdaBazar, kullanıcılar arasındaki anlaşmazlıklardan veya doğabilecek maddi/manevi zararlardan sorumlu tutulamaz.</p>
+            
+            <h4>5. Hesap Feshi</h4>
+            <p>Kullanım koşullarını ihlal eden kullanıcıların hesapları, önceden haber verilmeksizin askıya alınabilir veya tamamen silinebilir.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Gizlilik Politikası Modalı -->
+<div id="privacy-modal" class="modal-overlay" onclick="closeModalOutside(event, 'privacy-modal')">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal('privacy-modal')">×</button>
+        <h2 class="modal-title">Gizlilik Politikası</h2>
+        <div class="modal-body">
+            <p><strong>Son Güncelleme:</strong> Temmuz 2026</p>
+
+            <h4>1. Toplanan Veriler</h4>
+            <p>AdaBazar uygulamasını kullanırken size daha iyi hizmet verebilmek için aşağıdaki bilgileri toplayabiliriz:</p>
+            <ul>
+                <li><strong>Kayıt Bilgileri:</strong> İsim, e-posta adresi, profil fotoğrafı ve telefon numarası.</li>
+                <li><strong>İlan Verileri:</strong> Uygulamaya yüklediğiniz ilan fotoğrafları, ürün açıklamaları ve konum bilgileri.</li>
+                <li><strong>İletişim Verileri:</strong> Uygulama içi mesajlaşma geçmişiniz (kullanıcı güvenliğini sağlamak ve şikayetleri değerlendirmek amacıyla).</li>
+            </ul>
+
+            <h4>2. Verilerin Kullanımı</h4>
+            <p>Topladığımız verileri sadece şu amaçlarla kullanırız:</p>
+            <ul>
+                <li>Uygulamanın temel işlevlerini (ilan yayınlama, mesajlaşma) sağlamak.</li>
+                <li>Müşteri desteği sunmak.</li>
+                <li>Dolandırıcılık, istismar ve kural ihlallerini tespit edip önlemek.</li>
+            </ul>
+
+            <h4>3. Veri Paylaşımı</h4>
+            <p>Kişisel verileriniz, yasal bir zorunluluk (mahkeme kararı vb.) olmadığı sürece üçüncü şahıslarla veya reklam şirketleriyle asla paylaşılmaz ve satılmaz.</p>
+
+            <h4>4. Veri Güvenliği ve Silinmesi</h4>
+            <p>Verileriniz güvenli sunucularda şifrelenerek saklanmaktadır. İstediğiniz zaman uygulama içindeki profil ayarlarından veya bizimle iletişime geçerek "Hesabımı ve Tüm Verilerimi Sil" talebinde bulunabilirsiniz. Bu durumda tüm verileriniz kalıcı olarak silinir.</p>
+
+            <h4>5. İletişim</h4>
+            <p>Gizlilik politikamızla ilgili tüm sorularınız için <strong>mehmetkozan136@gmail.com</strong> adresi üzerinden bizimle iletişime geçebilirsiniz.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Javascript Kodları -->
+<script>
+    function openModal(modalId) {
+        document.getElementById(modalId).style.display = 'flex';
+        document.body.style.overflow = 'hidden'; // Arka planın kaymasını engeller
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+        document.body.style.overflow = 'auto'; // Arka plan kaymasını geri açar
+    }
+
+    function closeModalOutside(event, modalId) {
+        if (event.target.id === modalId) {
+            closeModal(modalId);
+        }
+    }
+</script>
 
 </body>
 </html>
